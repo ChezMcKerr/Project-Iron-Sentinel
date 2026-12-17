@@ -10,12 +10,11 @@
     //--import thisType from './typeFile';
 
 interface newSessWidgProps {
-
 }
 
 
 export default function NewSessionWidget({}) {
   return (
-    <div></div>
+    <div>Hello World</div>
   );
 }
