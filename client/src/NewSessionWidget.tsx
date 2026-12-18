@@ -24,33 +24,31 @@ Calls Session Overview Sticky-Note Widget GUI Function,
 
 
 */ 
+export interface SessionManagerProps {
+  className?: string;
+}
 
-function HeadingBox({}) {
+
+function HeadingBox({className = ''}: SessionManagerProps) {
   return (
-    <div>
-      <h3 className=""><b>Session Manager</b></h3>
+    <div className={className}>
+      <h3 className="font-bold">Session Manager</h3>
     </div>
   );
 }
 
-export default function NewSessionWidget({}) {
+function IncrementSelector({className = ''}: SessionManagerProps) {
   return (
-    <div className = "grid">
+    <div className={className}>
+    </div>
+  );
+}
 
-      <HeadingBox className=""></HeadingBox>
-
-      <div className="grid-cols-{0} grid-rows-{0}">
-
-      </div>
-      <div className="grid-cols-{0} grid-rows-{0}">
-
-      </div>
-      <div className="grid-cols-{0} grid-rows-{0}">
-
-      </div>
-      <div className="grid-cols-{0} grid-rows-{0}">
-
-      </div>
+export default function NewSessionWidget({className}: SessionManagerProps ) {
+  return (
+    <div className = "grid grid-cols-2 gap-3 p-4">
+      <HeadingBox className="col-span-2"></HeadingBox>
+      <div className="p-2 bg-slate-800 rounded">...</div>
     </div>
   );
 }

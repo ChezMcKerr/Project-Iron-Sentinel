@@ -1,3 +1,8 @@
+
+
+
+
+
 /*Skeleton code for all base react component code*/
 
 //Imports:
@@ -11,8 +16,29 @@
     //TypeScript types & interfaces:
     //--import thisType from './typeFile';
 
-interface TemplateProps {
+export type BST<T> = null | TreeNode<T> 
+export type TreeNode<T> = {
+  left: BST<T>;
+  val?: T;
+  right: BST<T>;
+};
 
+export class BinarySearchTree {
+  private TreeObj: BST<T>;
+
+  constructor() {}
+
+   
+}
+
+
+
+export interface BaseComponentProps {
+    className?: string;
+}
+
+export interface BaseWidgetProps extends BaseComponentProps {
+  title: string;
 }
 
 

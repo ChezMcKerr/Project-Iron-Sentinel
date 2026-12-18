@@ -1,10 +1,14 @@
 import NewSessionWidget from './NewSessionWidget';
+import type { SessionManagerProps } from './NewSessionWidget';
 
-export default function App() {
+interface AppProps {
+  className?: string;
+}
+
+export default function App({className=''}: AppProps) {
   return (
-    <div>
-      <h1>Project Iron Sentinel</h1>
-      <NewSessionWidget/>
+    <div className="text-base font-roboto">
+      <NewSessionWidget className="text-black"/>
     </div>
   );
 }
