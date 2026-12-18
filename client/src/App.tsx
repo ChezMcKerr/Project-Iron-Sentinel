@@ -1,5 +1,5 @@
 import NewSessionWidget from './NewSessionWidget';
-import type { SessionManagerProps } from './NewSessionWidget';
+import type { NewSessionWidgetProps } from './NewSessionWidget';
 
 interface AppProps {
   className?: string;

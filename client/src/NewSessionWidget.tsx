@@ -1,16 +1,7 @@
 //Imports:
-    //React hooks & types:
     import { useState } from 'react';
-    //--import { ReactNode } from 'react';
+    import App from './App';
 
-    //Children components:
-    //--import App from './App';
-
-    //TypeScript types & interfaces:
-    //--import thisType from './typeFile';
-
-interface newSessWidgProps {
-}
 
 /*
 Inputs:
@@ -25,35 +16,54 @@ Calculated and adjusted then stored full study session structure. The final adju
 Calls Session Overview Sticky-Note Widget GUI Function,
 
 
-*/ 
+*/
+
+//Parent Props structure to inherit
+interface SuperProps {
+  className?: string;
+}
+
+
+//HeadingBox
+interface HeadingBoxProps extends SuperProps {
+  title?: string;
+}
+
+function HeadingBox ({
+  className = '',
+  title = 'Hello World'
+  }: HeadingBoxProps) {
+
+  return (
+    <div className={className}>
+      <h3 className="font-bold">{title}</h3>
+    </div>
+  );
+}
+
+
+//IncrementSelector
+interface IncrementSelectorProps extends SuperProps {
+  className?: string;
+}
+
+function IncrementSelector({className}: IncrementSelectorProps) {
+  return (
+    <div className={className}>
+    </div>
+  );
+}
+
+//NewSessionWidget
 export interface NewSessionWidgetProps {
   className?: string;
 }
 
-export interface ChildProps {
-  className?: string;
-}
-
-function HeadingBox({className}: ChildProps) {
-  return (
-    <div className={className}>
-      <h3 className="font-bold">Session Manager</h3>
-    </div>
-  );
-}
-
-function IncrementSelector({className}: ChildProps) {
-  return (
-    <div className={className}>
-    </div>
-  );
-}
-
 export default function NewSessionWidget({className}: NewSessionWidgetProps ) {
   return (
-    <div className = "grid grid-cols-2 gap-3 p-4">
-      <HeadingBox className="col-span-2"></HeadingBox>
-      <div className="p-2 bg-slate-800 rounded">...</div>
+    <div className = {"grid grid-cols-2 gap-3 w-full max-w-md p-6 bg-slate-900 text-slate-100 border border-slate-800 rounded-2xl shadow-xl"}>
+      <HeadingBox className = {"col-span-2"}></HeadingBox>
+      <div className = {"p-2 bg-slate-800 rounded"}>...</div>
     </div>
   );
 }
