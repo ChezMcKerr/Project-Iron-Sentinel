@@ -15,7 +15,9 @@ interface newSessWidgProps {
 /*
 Inputs:
 Start Session Button,
-Session Structure Selection (How many intervals of what length study time vs break minutes Pomodoro)
+Session Structure Selection:
+  How many intervals of what length,
+  study time vs break minutes Pomodoro
 
 
 Outputs:
@@ -24,12 +26,15 @@ Calls Session Overview Sticky-Note Widget GUI Function,
 
 
 */ 
-export interface SessionManagerProps {
+export interface NewSessionWidgetProps {
   className?: string;
 }
 
+export interface ChildProps {
+  className?: string;
+}
 
-function HeadingBox({className = ''}: SessionManagerProps) {
+function HeadingBox({className}: ChildProps) {
   return (
     <div className={className}>
       <h3 className="font-bold">Session Manager</h3>
@@ -37,14 +42,14 @@ function HeadingBox({className = ''}: SessionManagerProps) {
   );
 }
 
-function IncrementSelector({className = ''}: SessionManagerProps) {
+function IncrementSelector({className}: ChildProps) {
   return (
     <div className={className}>
     </div>
   );
 }
 
-export default function NewSessionWidget({className}: SessionManagerProps ) {
+export default function NewSessionWidget({className}: NewSessionWidgetProps ) {
   return (
     <div className = "grid grid-cols-2 gap-3 p-4">
       <HeadingBox className="col-span-2"></HeadingBox>
